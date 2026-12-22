@@ -1,0 +1,47 @@
+# Tidewater Configuration File
+# Edit this file to customize watched folders, destination paths, and file rules.
+# Placeholders supported in destinations: {year}, {month}, {day}, {ext}, {name}
+
+[general]
+
+# One or more folders Tidewater monitors for new or existing files
+watch_folders = [
+    "C:/Users/ppapm/OneDrive/Desktop/watchdog_test",
+]
+
+# Where Tidewater records every move so `tidewater undo` can reverse the last run
+journal_path = "~/.local/share/tidewater/journal.log"
+
+# Collision policy: "rename" appends a counter (report_1.pdf), "skip" leaves it alone
+on_collision = "rename"
+
+# Wait briefly (in seconds) after a file appears so browser/app downloads finish writing
+settle_seconds = 2
+
+# Optional fallback destination if a file matches no rules below (leave empty to leave in place)
+fallback_destination = "~/Documents/Unsorted/{year}/{month}/{ext}"
+
+# ---------------------------------------------------------------------------
+# Rules (evaluated top-to-bottom; first matching rule wins)
+# Supported match keys:
+#   extensions   - list of lowercase extensions without dot (e.g. ["pdf", "docx"])
+#   regex        - regular expression matched against the filename (e.g. "^INV_\d+")
+#   min_size_kb  - minimum file size in kilobytes
+#   max_size_mb  - maximum file size in megabytes
+#   min_age_days - minimum file age in days (based on modified/created time)
+#   destination  - target folder path (supports placeholders)
+# ---------------------------------------------------------------------------
+
+# Example:
+[[rules]]
+name = "example"
+extensions = [
+    "txt",
+    "pdf",
+    "png",
+]
+regex = ".+"
+min_size_kb = 1
+max_size_mb = 25
+min_age_days = 0
+destination = "C:/Users/ppapm/OneDrive/Desktop/watchdog_dest/{year}/{month}/{ext}"
