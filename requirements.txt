@@ -1,0 +1,5 @@
+typer
+rich
+platformdirs
+tomli-w
+watchdog
